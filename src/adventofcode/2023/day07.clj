@@ -101,8 +101,8 @@ QQQJA 483
 T55J5 684
 KK677 28
 KTJJT 220
-QQQJA 483"))
-        5905)
+QQQJA 483")
+           5905))
 
 (def input
   "424KT 464

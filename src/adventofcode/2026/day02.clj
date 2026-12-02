@@ -43,10 +43,10 @@
                  (+ total-steps steps)
                  tail))))))
 
-(assert (= (part-1 s "obbvb")) 16)
-(assert (= (part-1 s "roygbv")) 11)
-(assert (= (part-1 s "vbgyor")) 30)
-(assert (= (part-1 s "vvvvvv")) 35)
+(assert (= 16 (part-1 s "obbvb")))
+(assert (= 11 (part-1 s "roygbv")))
+(assert (= 30 (part-1 s "vbgyor")))
+(assert (= 35 (part-1 s "vvvvvv")))
 
 
 (defn v- [mv k n]

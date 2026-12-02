@@ -1,4 +1,4 @@
-q(ns adventofcode.2023.day18
+(ns adventofcode.2023.day18
   (:require [clojure.string :as str]))
 
 (def example-plan

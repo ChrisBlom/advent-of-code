@@ -67,7 +67,7 @@
     (count (reduce set/union (map (partial select-visible grid) traversals)))))
 
 (part-1 example)
-(part-1 (user/load-input))/
+(part-1 (user/day-input))
 
 
 
@@ -107,6 +107,5 @@
 
   )
 
-/
 
-(def input (user/load-input))
+(def input (user/day-input))

@@ -45,16 +45,18 @@
 (part-1 ex)
 
 (defn decimals [x]
-  (int (math/pow 10 (inc (math/floor (math/log10 x))))))
+  (if (zero? x)
+    10
+    (int (math/pow 10 (inc (math/floor (math/log10 x)))))))
 
 (defn || [x y]
   (+
    (* x (decimals y))
    y))
 
-(assert (= 123456)(|| 123 456))
-(assert (= 1230)(|| 123 0))
-(assert (= 1231)(|| 123 1))
+(assert (= 123456 (|| 123 456)))
+(assert (= 1230 (|| 123 0)))
+(assert (= 1231 (|| 123 1)))
 
 (defn calibrated-2? [ target acc todo]
   (cond
@@ -89,7 +91,7 @@
       a)))
 
 (assert (= (remove-suffix 123 23) 1))
-(assert (= (remove-suffix 123 123)) nil)
+(assert (nil? (remove-suffix 123 123)))
 
 (defn calibrated-2-fast? [  acc todo]
   (cond
@@ -125,7 +127,7 @@
          (filter identity)
          (reduce  + 0))))
 
-(assert (* (|| (* 6 8) 6)  15) 7290)
+(assert (= 7290 (* (|| (* 6 8) 6) 15)))
 (assert (= (part-2 ex) 11387))
 
 (let [i (user/day-input)]

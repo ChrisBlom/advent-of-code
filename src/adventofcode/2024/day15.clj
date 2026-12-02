@@ -310,7 +310,7 @@ vvv<<^>^v^^><<>>><>^<<><^vv^^<>vvv<>><^^v>^>vv<>v<<<<v<^v>^<^^>>>^<v<v
 v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^")
 
 
-(assert (= (part-2 ex-3)))
+(assert (= 618 (part-2 ex-3)))
 
 (assert (= 9021 (part-2 ex-large)))
 

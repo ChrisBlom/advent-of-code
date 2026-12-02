@@ -17,7 +17,7 @@
 (defn parse [x]
   (into {} (u/grid-seq (str/split-lines x))))
 
-(defn removeable [gm]
+(defn removable [gm]
   (for [[yx v] gm
         :when (= v \@)
         :when (< (u/counting (fn [n] (= (gm n) \@))
@@ -30,7 +30,7 @@
 
 (defn step [gm]
   (if-let [to-rem (seq (removable gm))]
-    (reduce dissoc gm (removeable gm))
+    (reduce dissoc gm to-rem)
     (reduced gm)))
 
 (defn iter [f x]
