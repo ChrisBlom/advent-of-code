@@ -12,17 +12,17 @@
 (defn distance-matrix
   [s]
   (reduce
-   (fn [acc [pos target-pos target steps]]
+   (fn [acc {:keys [pos target-pos target steps]}]
      (assoc-in acc [pos target] {:steps steps
                                  :target target
                                  :pos target-pos} ))
    (sorted-map)
    (for [pos (range 0 (count s))
          target-pos (range 0 (count s))]
-     [pos
-      target-pos
-      (get s (mod target-pos (count s)))
-      (steps-between s pos target-pos)])))
+     {:pos pos
+      :target-pos target-pos
+      :target (get s (mod target-pos (count s)))
+      :steps (steps-between s pos target-pos)})))
 
 (defn start-pos [s]
   (loop [i 0]
@@ -34,16 +34,13 @@
   (let [m (distance-matrix s)]
     (loop [pos (start-pos s)
            total-steps 0
-           log []
            [step & tail] program]
       (if-not step
         total-steps
         (let [{next-pos :pos steps :steps :as s} (get-in m [pos step])]
           (assert s (str step))
-          (println s)
           (recur next-pos
                  (+ total-steps steps)
-                 (conj log (assoc s :step step))
                  tail))))))
 
 (assert (= (part-1 s "obbvb")) 16)
@@ -66,11 +63,9 @@
            total-steps 0 ]
       (if (empty? options )
         total-steps
-        (let [best-option
-              (first
-               (sort-by (comp - :steps)
-                        (for [k (keys options)]
-                          (get-in m [pos k]))))]
+        (let [best-option (apply max-key :steps
+                                 (for [k (keys options)]
+                                   (get-in m [pos k])))]
 
           (recur
            (v- options (:target best-option) 1)
