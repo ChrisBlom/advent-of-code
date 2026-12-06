@@ -12,9 +12,18 @@
 
 (def dirs [up down left right])
 
-(defn v+ [a b]
-  [(+ (a 0) (b 0))
-   (+ (a 1) (b 1))])
+(defn v+
+
+  ([a b]
+   [(+ (a 0) (b 0))
+    (+ (a 1) (b 1))])
+  ([a b c]
+   [(+ (a 0) (b 0) (c 0))
+    (+ (a 1) (b 1) (c 1))]))
+
+(defn v- [a b]
+  [(- (a 0) (b 0))
+   (- (a 1) (b 1))])
 
 (defn grid-neighbours [yx]
   (map #(v+ yx %) dirs))
@@ -166,3 +175,57 @@
 (let [f (fn-memoized a [x] (inc x))]
   (f 1)
   (meta f))
+
+
+
+(defn dot [a b]
+  (reduce + (map * a b)))
+
+
+(defn transpose [a]
+  (apply mapv (partial vector) a ))
+
+(defn m* [a b]
+  (vec (for [row a]
+        (vec(for [col (transpose b)]
+              (dot row col))))))
+
+
+(defn mv*
+  "multiply a matrix with a row vector"
+  [m v]
+  (reduce into [] (m* m (transpose [v]))))
+
+(defn invert
+  "Inverts a square matrix given as a vector of row vectors.
+   Throws if the matrix is singular."
+  [m]
+  (let [n   (count m)
+        ;; augment each row with the matching identity row: [A | I]
+        aug (mapv (fn [row i]
+                    (into (vec row) (map #(if (= % i) 1 0) (range n))))
+                  m (range n))]
+    (loop [a aug
+           col 0]
+      (if (= col n)
+        (mapv #(subvec % n) a)          ; right half is A^-1
+        (let [ ;; partial pivoting: row with largest |value| in this column
+              pivot (apply max-key #(Math/abs (double (get-in a [% col])))
+                           (range col n))
+              pv    (get-in a [pivot col])]
+          (when (zero? pv)
+            (throw (ex-info "Matrix is singular" {:matrix m})))
+          (let [a    (assoc a col (a pivot) pivot (a col)) ; swap rows
+                prow (mapv #(/ % pv) (a col)) ; normalise pivot row
+                a    (mapv (fn [i row]
+                             (if (= i col)
+                               prow
+                               (let [f (row col)]
+                                 (mapv - row (map #(* f %) prow)))))
+                           (range n) a)]
+            (recur a (inc col))))))))
+
+
+
+(assert (= (m* [[1 0] [0 1]] [[1 0] [0 1]] ) [[1 0] [0 1]]))
+(assert (= (m* [[1 0] [0 1]] [[4 0] [0 4]] ) [[4 0] [0 4]]))

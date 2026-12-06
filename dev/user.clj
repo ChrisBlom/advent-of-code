@@ -79,7 +79,8 @@
                       [ :neato args])]
     `(show-dot
       (with-out-str
-        ~@body))))
+        ~@body)
+      ~cmd)))
 
 (defmacro graphviz-digraph [& args]
   (let [ [cmd body] (if (keyword (first args))
